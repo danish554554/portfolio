@@ -16,7 +16,7 @@
   <link rel="preload" href="./assets/fonts/outerion.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/neuropol-x.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./style.css?v=2">
-  <link rel="stylesheet" href="./theme.css?v=3">
+  <link rel="stylesheet" href="./theme.css?v=4">
 </head>
 
 <body>
@@ -131,11 +131,18 @@
 
           <article class="tile tile-wide reveal">
             <div class="tile-visual pipeline">
+              <p class="pipe-ghost" aria-hidden="true">Ship it</p>
               <svg class="waves" viewBox="0 0 800 200" preserveAspectRatio="none" aria-hidden="true">
                 <path d="M0 120 C 120 60, 220 170, 360 110 S 600 40, 800 100" />
                 <path d="M0 140 C 140 90, 260 190, 400 130 S 620 70, 800 130" />
                 <path d="M0 100 C 160 150, 300 50, 440 100 S 660 160, 800 80" />
               </svg>
+              <ol class="stages">
+                <li style="--i:0">Idea</li>
+                <li style="--i:1">Wireframe</li>
+                <li style="--i:2">Build</li>
+                <li style="--i:3">Ship</li>
+              </ol>
             </div>
             <h3>Concept to deployment</h3>
             <p>From database schema and REST APIs to 109-test PyTest suites, Docker images, and Vercel/Render IaC deployments&mdash;handled end to end.</p>

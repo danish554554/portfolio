@@ -233,10 +233,52 @@ body {
   border-radius: 999px;
 }
 
+#services .pipe-ghost {
+  color: rgba(246, 244, 238, 0.28);
+  filter: none;
+}
+
+#services .waves path {
+  stroke: rgba(246, 244, 238, 0.42);
+}
+
 #services .stages li {
   background: var(--snow);
   color: var(--cobalt);
   border-radius: 999px;
+  padding: 10px 24px;
+  font-size: clamp(16px, 2.1vw, 30px);
+  font-weight: 600;
+  animation: stage-cobalt 6s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 1.5s);
+}
+
+@keyframes stage-cobalt {
+  0%,
+  30%,
+  100% {
+    background: var(--snow);
+    color: var(--cobalt);
+    transform: translateY(0);
+    box-shadow: 0 6px 16px rgba(10, 20, 92, 0.18);
+  }
+
+  10%,
+  22% {
+    background: var(--ink);
+    color: var(--snow);
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px rgba(10, 20, 92, 0.4);
+  }
+}
+
+#services .orbit-ring {
+  border-color: rgba(246, 244, 238, 0.35);
+}
+
+#services .orbit-ring::after {
+  background: var(--snow);
+  box-shadow: 0 0 14px rgba(246, 244, 238, 0.85);
 }
 
 /* ===== About Section (Cobalt Blue) ===== */

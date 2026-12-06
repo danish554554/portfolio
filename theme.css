@@ -536,16 +536,46 @@ body {
   color: var(--cobalt);
 }
 
-/* ===== Contact (Cobalt Blue) ===== */
+/* ===== Contact (Cobalt Blue + High-Contrast Scrolling Wall) ===== */
 #contact.contact {
   background: var(--cobalt);
 }
 
+.contact-wall {
+  opacity: 0.95 !important;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent);
+}
+
+.wall-col:nth-child(2),
+.wall-col:nth-child(3) {
+  filter: none !important;
+  opacity: 0.78;
+}
+
 .contact-wall .note {
-  background: rgba(246, 244, 238, 0.12);
-  border: 1px solid rgba(246, 244, 238, 0.22);
+  background: rgba(246, 244, 238, 0.18);
+  border: 1.5px solid rgba(246, 244, 238, 0.36);
   border-radius: 22px;
   color: var(--snow);
+  box-shadow: 0 10px 26px rgba(10, 20, 92, 0.22);
+}
+
+.contact-wall .note .av {
+  background: var(--snow);
+  color: var(--cobalt);
+}
+
+.contact-wall .note small {
+  color: rgba(246, 244, 238, 0.84);
+}
+
+.contact-wall .note p {
+  color: #ffffff;
+}
+
+.contact-center::before {
+  background: radial-gradient(ellipse at center, rgba(18, 38, 184, 0.94) 38%, rgba(30, 59, 255, 0.6) 62%, transparent 80%) !important;
 }
 
 .contact-title span {

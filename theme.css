@@ -612,6 +612,12 @@ body {
   background: var(--cobalt);
 }
 
+.pd-body {
+  background: var(--snow) !important;
+  color: var(--ink) !important;
+  border-radius: 20px;
+}
+
 .pd-media .ring-stripes {
   display: none;
 }

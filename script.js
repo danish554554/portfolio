@@ -1,13 +1,14 @@
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// reveal elements as they scroll into view
+// reveal elements as they scroll into view with subtle stagger
 const revealObserver = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
+  entries.forEach((entry, idx) => {
     if (!entry.isIntersecting) return;
+    entry.target.style.transitionDelay = `${Math.min(idx * 45, 220)}ms`;
     entry.target.classList.add('in');
     revealObserver.unobserve(entry.target);
   });
-}, { threshold: 0.15 });
+}, { threshold: 0.12 });
 document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
 // navbar: mobile menu toggle
@@ -32,18 +33,6 @@ const sectionObserver = new IntersectionObserver(entries => {
   });
 }, { rootMargin: '-45% 0px -50% 0px' });
 document.querySelectorAll('main section[id]').forEach(section => sectionObserver.observe(section));
-
-// showreel screen grows as it scrolls toward the middle of the viewport
-const screen = document.querySelector('[data-scale]');
-if (screen && !reduceMotion && window.innerWidth > 760) {
-  const update = () => {
-    const rect = screen.getBoundingClientRect();
-    const progress = Math.min(Math.max(1 - rect.top / window.innerHeight, 0), 1);
-    screen.style.setProperty('--s', (0.8 + progress * 0.7).toFixed(3));
-  };
-  window.addEventListener('scroll', update, { passive: true });
-  update();
-}
 
 // count-up stats
 const countObserver = new IntersectionObserver(entries => {
@@ -79,15 +68,66 @@ if (!reduceMotion) {
   });
 }
 
-// project details: clicking a ring card (or any [data-open] trigger) opens the dialog
-const ring = document.querySelector('.ring');
+// project showcase: duplicate cards for seamless kinetic glide + drag & arrow controls
+const projStage = document.querySelector('.proj-stage');
+const projTrack = document.querySelector('.proj-track');
+if (projTrack && !reduceMotion) {
+  const originals = [...projTrack.children];
+  originals.forEach(card => {
+    const clone = card.cloneNode(true);
+    clone.setAttribute('aria-hidden', 'true');
+    clone.tabIndex = -1;
+    projTrack.appendChild(clone);
+  });
+}
+
+if (projStage) {
+  let isDown = false;
+  let startX = 0;
+  let scrollLeft = 0;
+  let moved = false;
+
+  projStage.addEventListener('pointerdown', e => {
+    isDown = true;
+    moved = false;
+    startX = e.pageX - projStage.offsetLeft;
+    scrollLeft = projStage.scrollLeft;
+    projStage.classList.add('dragging');
+  });
+  window.addEventListener('pointerup', () => {
+    isDown = false;
+    projStage.classList.remove('dragging');
+  });
+  projStage.addEventListener('pointermove', e => {
+    if (!isDown) return;
+    const x = e.pageX - projStage.offsetLeft;
+    if (Math.abs(x - startX) > 6) moved = true;
+    projStage.scrollLeft = scrollLeft - (x - startX) * 1.3;
+  });
+  projStage.addEventListener('click', e => {
+    if (moved) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  }, true);
+
+  document.querySelector('.proj-prev')?.addEventListener('click', () => {
+    projStage.scrollBy({ left: -350, behavior: 'smooth' });
+  });
+  document.querySelector('.proj-next')?.addEventListener('click', () => {
+    projStage.scrollBy({ left: 350, behavior: 'smooth' });
+  });
+}
+
+// project details: clicking a card (or any [data-open] trigger) opens the dialog
 const projectDialog = document.querySelector('.project-dialog');
 const openProject = card => {
+  if (!card) return;
   projectDialog.querySelector('.pd-img').src = card.querySelector('img').src;
   projectDialog.querySelector('.pd-kind').textContent = card.dataset.kind;
   projectDialog.querySelector('.pd-title').textContent = card.dataset.title;
   projectDialog.querySelector('.pd-desc').textContent = card.dataset.desc;
-  projectDialog.querySelector('.pd-index').textContent = card.querySelector('.ring-top span').textContent;
+  projectDialog.querySelector('.pd-index').textContent = card.querySelector('.proj-num').textContent;
   projectDialog.querySelector('.pd-tags').replaceChildren(...card.dataset.tags.split(' · ').map(tag => {
     const li = document.createElement('li');
     li.textContent = tag;
@@ -96,18 +136,18 @@ const openProject = card => {
   const link = projectDialog.querySelector('.pd-link');
   link.hidden = !card.dataset.url;
   if (card.dataset.url) link.href = card.dataset.url;
-  ring.classList.add('paused');
+  projStage?.classList.add('paused');
   projectDialog.showModal();
 };
 document.addEventListener('click', event => {
-  const card = event.target.closest('.ring-card');
+  const card = event.target.closest('.proj-card');
   const trigger = event.target.closest('[data-open]');
   if (card) openProject(card);
-  else if (trigger) openProject(document.querySelector(`.ring-card[data-key="${trigger.dataset.open}"]`));
+  else if (trigger) openProject(document.querySelector(`.proj-card[data-key="${trigger.dataset.open}"]`));
 });
 projectDialog.querySelector('.pd-close').addEventListener('click', () => projectDialog.close());
 projectDialog.addEventListener('click', event => { if (event.target === projectDialog) projectDialog.close(); });
-projectDialog.addEventListener('close', () => ring.classList.remove('paused'));
+projectDialog.addEventListener('close', () => projStage?.classList.remove('paused'));
 
 // contact form: send without leaving the page
 const form = document.querySelector('.contact-form');

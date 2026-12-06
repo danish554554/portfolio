@@ -4,10 +4,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Danish Riaz &mdash; Full-Stack, AI &amp; DevOps Engineer</title>
-  <meta name="description" content="Danish Riaz is a software engineer who designs, builds and ships full-stack web &amp; mobile apps, AI/LLM systems, and Docker/Kubernetes infrastructure.">
-  <meta name="theme-color" content="#000000">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230a0a0c'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='48' fill='%23c9a35a'>DR</text></svg>">
+  <title>Danish Riaz &mdash; Full-Stack, AI &amp; DevOps</title>
+  <meta name="description" content="Danish Riaz is a BSCS student and Full-Stack, AI &amp; DevOps builder creating web &amp; mobile apps, AI/LLM systems, and Docker/Kubernetes cloud infrastructure.">
+  <meta name="theme-color" content="#1e3bff">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231e3bff'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='48' fill='%23f6f4ee'>DR</text></svg>">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,6 +16,7 @@
   <link rel="preload" href="./assets/fonts/outerion.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/neuropol-x.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./theme.css">
 </head>
 
 <body>
@@ -52,7 +53,7 @@
     <section class="hero" id="top">
       <div class="hero-panel">
 
-        <h1 class="hero-title reveal">Software Engineer</h1>
+        <h1 class="hero-title reveal">AI &amp; DevOps</h1>
         <p class="hero-word" aria-hidden="true">Danish Riaz</p>
 
         <div class="hero-photo">
@@ -60,8 +61,8 @@
         </div>
 
         <div class="hero-copy">
-          <p class="hero-tagline reveal">Full-Stack. Mobile. AI. DevOps.<br><span>Any layer. One engineer.</span></p>
-          <p class="hero-desc reveal">I'm Danish Riaz, a final-year BSCS engineer at Quaid-i-Azam University who takes systems from idea to production: React &amp; Next.js platforms, Flutter mobile apps, FastAPI &amp; Gemini AI backends, and Docker/Kubernetes infrastructure.</p>
+          <p class="hero-tagline reveal">Full-Stack. Mobile. AI. DevOps.<br><span>Any layer. One builder.</span></p>
+          <p class="hero-desc reveal">I'm Danish Riaz, a final-year BSCS student at Quaid-i-Azam University who takes systems from idea to production: React &amp; Next.js platforms, Flutter mobile apps, FastAPI &amp; Gemini AI backends, and Docker/Kubernetes infrastructure.</p>
           <a href="#work" class="cta reveal"><span class="cta-label">See my work</span><span class="cta-icon" aria-hidden="true"><ion-icon name="add-outline"></ion-icon></span></a>
           <a href="#contact" class="hero-community reveal">
             <span class="ring"><ion-icon name="briefcase-outline" aria-hidden="true"></ion-icon></span>
@@ -173,7 +174,7 @@
             <p class="kicker">// <b>About the</b> <span>developer</span></p>
             <h2 class="sec-title">Who is Danish?</h2>
           </div>
-          <p class="sec-desc">A CS engineer from Islamabad, Pakistan, building full-stack, AI, and cloud-native systems.</p>
+          <p class="sec-desc">A Full-Stack, AI &amp; DevOps builder from Islamabad, Pakistan, shipping web, mobile, and cloud-native systems.</p>
         </header>
 
         <div class="about-grid">
@@ -187,7 +188,7 @@
           </figure>
 
           <div class="about-copy">
-            <h3 class="about-title reveal">One engineer.<br>The whole stack.</h3>
+            <h3 class="about-title reveal">One builder.<br>The whole stack.</h3>
             <p class="reveal">Final-year BS Computer Science student (8th Semester) at Quaid-i-Azam University with hands-on experience in Full-Stack Development, AI/LLM integration, and DevOps/Cloud workflows. From 109-test FastAPI backends and Flutter mobile apps to 2-node Minikube Kubernetes clusters, I ship reliable, scalable systems.</p>
 
             <ul class="journey reveal" aria-label="Platforms and domains I build for">
@@ -236,141 +237,117 @@
         </header>
       </div>
 
-      <div class="ring-stage reveal">
-        <div class="ring" style="--n:8">
-          <button class="ring-card" type="button" style="--i:0" data-key="marketpilot" data-kind="AI marketing platform &middot; NESCOM" data-title="MarketPilot AI"
+      <div class="wrap proj-controls reveal">
+        <p class="proj-hint">Drag horizontally, use arrows, or click any card to inspect</p>
+        <div class="proj-nav">
+          <button type="button" class="proj-btn proj-prev" aria-label="Previous project"><ion-icon name="arrow-back-outline"></ion-icon></button>
+          <button type="button" class="proj-btn proj-next" aria-label="Next project"><ion-icon name="arrow-forward-outline"></ion-icon></button>
+        </div>
+      </div>
+
+      <div class="proj-stage reveal">
+        <div class="proj-track">
+          <button class="proj-card" type="button" data-key="marketpilot" data-kind="AI marketing platform &middot; NESCOM" data-title="MarketPilot AI"
             data-desc="Architected and shipped a 3-tier marketing platform during my Software &amp; AI Internship at NESCOM using React 18, TypeScript, Tailwind CSS, FastAPI (Pydantic v2), Supabase PostgreSQL (RLS), and Google Gemini AI. Built email-code verification, non-blocking async SMTP delivery, 4h/24h session timeouts, multi-tab logout sync, 109 passing PyTest tests, and Vercel + Render IaC deployment with GitHub Actions keepalive workflows." data-tags="React 18 &middot; TypeScript &middot; FastAPI &middot; Supabase &middot; Gemini AI">
-            <span class="ring-face ring-front">
-              <span class="ring-screen">
-                <img src="./assets/projects/marketpilot.jpg" alt="" width="640" height="860" loading="lazy">
-                <span class="ring-top"><span>/01/</span><i aria-hidden="true"></i></span>
-                <span class="ring-meta"><em>AI marketing platform &middot; NESCOM</em><b>MarketPilot AI</b><span class="ring-tags"><i>React 18</i><i>FastAPI</i><i>Gemini AI</i></span></span>
-              </span>
+            <span class="proj-media">
+              <img src="./assets/projects/marketpilot.jpg" alt="" width="640" height="860" loading="lazy">
+              <span class="proj-num">/01/</span>
             </span>
-            <span class="ring-face ring-back" aria-hidden="true">
-              <span class="ring-screen">
-                <span class="monogram">DR</span>
-                <span class="ring-stripes">////</span>
-              </span>
+            <span class="proj-body">
+              <em class="proj-kind">AI marketing platform &middot; NESCOM</em>
+              <b class="proj-title">MarketPilot AI</b>
+              <span class="proj-tags"><i>React 18</i><i>FastAPI</i><i>Gemini AI</i></span>
             </span>
           </button>
 
-          <button class="ring-card" type="button" style="--i:1" data-key="obevision" data-kind="Final Year Project &middot; Academic AI" data-title="OBE-Vision AI"
+          <button class="proj-card" type="button" data-key="obevision" data-kind="Final Year Project &middot; Academic AI" data-title="OBE-Vision AI"
             data-desc="Architecting an Outcome-Based Education (OBE) academic analytics system at Quaid-i-Azam University using Next.js, React, TypeScript, FastAPI/Python, MySQL, and LLM APIs for automated CLO-PLO attainment calculation and Continuous Quality Improvement (CQI) reporting." data-tags="Next.js &middot; TypeScript &middot; FastAPI &middot; MySQL &middot; LLM APIs">
-            <span class="ring-face ring-front">
-              <span class="ring-screen">
-                <img src="./assets/projects/obevision.jpg" alt="" width="640" height="860" loading="lazy">
-                <span class="ring-top"><span>/02/</span><i aria-hidden="true"></i></span>
-                <span class="ring-meta"><em>Final Year Project &middot; Academic AI</em><b>OBE-Vision AI</b><span class="ring-tags"><i>Next.js</i><i>FastAPI</i><i>MySQL</i></span></span>
-              </span>
+            <span class="proj-media">
+              <img src="./assets/projects/obevision.jpg" alt="" width="640" height="860" loading="lazy">
+              <span class="proj-num">/02/</span>
             </span>
-            <span class="ring-face ring-back" aria-hidden="true">
-              <span class="ring-screen">
-                <span class="monogram">DR</span>
-                <span class="ring-stripes">////</span>
-              </span>
+            <span class="proj-body">
+              <em class="proj-kind">Final Year Project &middot; Academic AI</em>
+              <b class="proj-title">OBE-Vision AI</b>
+              <span class="proj-tags"><i>Next.js</i><i>FastAPI</i><i>MySQL</i></span>
             </span>
           </button>
 
-          <button class="ring-card" type="button" style="--i:2" data-key="darazrank" data-kind="Full-Stack &amp; Mobile" data-title="Daraz Rank Radar"
+          <button class="proj-card" type="button" data-key="darazrank" data-kind="Full-Stack &amp; Mobile" data-title="Daraz Rank Radar"
             data-desc="Engineered a Dockerized FastAPI and Playwright SERP crawler backend deployed via render.yaml IaC alongside a Flutter mobile app tracking e-commerce keyword rank history, competitor movement, and product analytics." data-tags="Flutter &middot; FastAPI &middot; Playwright &middot; Docker &middot; Render">
-            <span class="ring-face ring-front">
-              <span class="ring-screen">
-                <img src="./assets/projects/darazrank.jpg" alt="" width="640" height="860" loading="lazy">
-                <span class="ring-top"><span>/03/</span><i aria-hidden="true"></i></span>
-                <span class="ring-meta"><em>Full-Stack &amp; Mobile</em><b>Daraz Rank Radar</b><span class="ring-tags"><i>Flutter</i><i>FastAPI</i><i>Playwright</i></span></span>
-              </span>
+            <span class="proj-media">
+              <img src="./assets/projects/darazrank.jpg" alt="" width="640" height="860" loading="lazy">
+              <span class="proj-num">/03/</span>
             </span>
-            <span class="ring-face ring-back" aria-hidden="true">
-              <span class="ring-screen">
-                <span class="monogram">DR</span>
-                <span class="ring-stripes">////</span>
-              </span>
+            <span class="proj-body">
+              <em class="proj-kind">Full-Stack &amp; Mobile</em>
+              <b class="proj-title">Daraz Rank Radar</b>
+              <span class="proj-tags"><i>Flutter</i><i>FastAPI</i><i>Playwright</i></span>
             </span>
           </button>
 
-          <button class="ring-card" type="button" style="--i:3" data-key="packproof" data-kind="Flutter &amp; Cloud Sync" data-title="PackProof"
+          <button class="proj-card" type="button" data-key="packproof" data-kind="Flutter &amp; Cloud Sync" data-title="PackProof"
             data-desc="Built a Flutter barcode and QR parcel-verification mobile app integrating OAuth 2.0 and Google Drive REST API v3 with crash-resilient offline upload retry queues for reliable dispatch proof." data-tags="Flutter &middot; Dart &middot; OAuth 2.0 &middot; Google Drive API">
-            <span class="ring-face ring-front">
-              <span class="ring-screen">
-                <img src="./assets/projects/packproof.jpg" alt="" width="640" height="860" loading="lazy">
-                <span class="ring-top"><span>/04/</span><i aria-hidden="true"></i></span>
-                <span class="ring-meta"><em>Flutter &amp; Cloud Sync</em><b>PackProof</b><span class="ring-tags"><i>Flutter</i><i>OAuth 2.0</i><i>Drive API</i></span></span>
-              </span>
+            <span class="proj-media">
+              <img src="./assets/projects/packproof.jpg" alt="" width="640" height="860" loading="lazy">
+              <span class="proj-num">/04/</span>
             </span>
-            <span class="ring-face ring-back" aria-hidden="true">
-              <span class="ring-screen">
-                <span class="monogram">DR</span>
-                <span class="ring-stripes">////</span>
-              </span>
+            <span class="proj-body">
+              <em class="proj-kind">Flutter &amp; Cloud Sync</em>
+              <b class="proj-title">PackProof</b>
+              <span class="proj-tags"><i>Flutter</i><i>OAuth 2.0</i><i>Drive API</i></span>
             </span>
           </button>
 
-          <button class="ring-card" type="button" style="--i:4" data-key="darazagent" data-kind="Seller Analytics &amp; Extension" data-title="Daraz Agentic Hunting"
+          <button class="proj-card" type="button" data-key="darazagent" data-kind="Seller Analytics &amp; Extension" data-title="Daraz Agentic Hunting"
             data-desc="Developed a FastAPI and React/Tailwind seller analytics suite paired with a Manifest V3 Chrome/Edge browser extension, featuring an automated keyword miner, Listing Quality Score (LQS) auditor, and COD return simulator." data-tags="FastAPI &middot; React &middot; Tailwind CSS &middot; Chrome MV3">
-            <span class="ring-face ring-front">
-              <span class="ring-screen">
-                <img src="./assets/projects/darazagent.jpg" alt="" width="640" height="860" loading="lazy">
-                <span class="ring-top"><span>/05/</span><i aria-hidden="true"></i></span>
-                <span class="ring-meta"><em>Seller Analytics &amp; Extension</em><b>Daraz Agentic Hunting</b><span class="ring-tags"><i>FastAPI</i><i>React</i><i>Chrome MV3</i></span></span>
-              </span>
+            <span class="proj-media">
+              <img src="./assets/projects/darazagent.jpg" alt="" width="640" height="860" loading="lazy">
+              <span class="proj-num">/05/</span>
             </span>
-            <span class="ring-face ring-back" aria-hidden="true">
-              <span class="ring-screen">
-                <span class="monogram">DR</span>
-                <span class="ring-stripes">////</span>
-              </span>
+            <span class="proj-body">
+              <em class="proj-kind">Seller Analytics &amp; Extension</em>
+              <b class="proj-title">Daraz Agentic Hunting</b>
+              <span class="proj-tags"><i>FastAPI</i><i>React</i><i>Chrome MV3</i></span>
             </span>
           </button>
 
-          <button class="ring-card" type="button" style="--i:5" data-key="iomtguard" data-kind="Cybersecurity SOC &middot; Research" data-title="IoMT Guard Dashboard"
+          <button class="proj-card" type="button" data-key="iomtguard" data-kind="Cybersecurity SOC &middot; Research" data-title="IoMT Guard Dashboard"
             data-desc="Co-authored a review paper on telemetry spoofing detection in the Internet of Medical Things (IoMT) and built an interactive React/TypeScript Security Operations Center (SOC) monitoring dashboard for real-time anomaly visibility." data-tags="React &middot; TypeScript &middot; IoMT Security &middot; Research">
-            <span class="ring-face ring-front">
-              <span class="ring-screen">
-                <img src="./assets/projects/iomtguard.jpg" alt="" width="640" height="860" loading="lazy">
-                <span class="ring-top"><span>/06/</span><i aria-hidden="true"></i></span>
-                <span class="ring-meta"><em>Cybersecurity SOC &middot; Research</em><b>IoMT Guard Dashboard</b><span class="ring-tags"><i>React</i><i>TypeScript</i><i>SOC</i></span></span>
-              </span>
+            <span class="proj-media">
+              <img src="./assets/projects/iomtguard.jpg" alt="" width="640" height="860" loading="lazy">
+              <span class="proj-num">/06/</span>
             </span>
-            <span class="ring-face ring-back" aria-hidden="true">
-              <span class="ring-screen">
-                <span class="monogram">DR</span>
-                <span class="ring-stripes">////</span>
-              </span>
+            <span class="proj-body">
+              <em class="proj-kind">Cybersecurity SOC &middot; Research</em>
+              <b class="proj-title">IoMT Guard Dashboard</b>
+              <span class="proj-tags"><i>React</i><i>TypeScript</i><i>SOC</i></span>
             </span>
           </button>
 
-          <button class="ring-card" type="button" style="--i:6" data-key="k8slab" data-kind="Cloud &amp; DevOps Infrastructure" data-title="Kubernetes Minikube Lab"
+          <button class="proj-card" type="button" data-key="k8slab" data-kind="Cloud &amp; DevOps Infrastructure" data-title="Kubernetes Minikube Lab"
             data-desc="Deployed and debugged a 2-node Minikube Kubernetes cluster covering ReplicaSets, podAntiAffinity and nodeSelector scheduling, PV/PVC persistent storage, ConfigMaps/Secrets, Ingress routing, and zero-downtime rolling updates." data-tags="Kubernetes &middot; Minikube &middot; Ingress &middot; PV/PVC &middot; Linux">
-            <span class="ring-face ring-front">
-              <span class="ring-screen">
-                <img src="./assets/projects/k8slab.jpg" alt="" width="640" height="860" loading="lazy">
-                <span class="ring-top"><span>/07/</span><i aria-hidden="true"></i></span>
-                <span class="ring-meta"><em>Cloud &amp; DevOps Infrastructure</em><b>Kubernetes Minikube Lab</b><span class="ring-tags"><i>Kubernetes</i><i>Minikube</i><i>Ingress</i></span></span>
-              </span>
+            <span class="proj-media">
+              <img src="./assets/projects/k8slab.jpg" alt="" width="640" height="860" loading="lazy">
+              <span class="proj-num">/07/</span>
             </span>
-            <span class="ring-face ring-back" aria-hidden="true">
-              <span class="ring-screen">
-                <span class="monogram">DR</span>
-                <span class="ring-stripes">////</span>
-              </span>
+            <span class="proj-body">
+              <em class="proj-kind">Cloud &amp; DevOps Infrastructure</em>
+              <b class="proj-title">Kubernetes Minikube Lab</b>
+              <span class="proj-tags"><i>Kubernetes</i><i>Minikube</i><i>Ingress</i></span>
             </span>
           </button>
 
-          <button class="ring-card" type="button" style="--i:7" data-key="devopsstack" data-kind="Containers &amp; Automation" data-title="Docker &amp; CI/CD Stack"
+          <button class="proj-card" type="button" data-key="devopsstack" data-kind="Containers &amp; Automation" data-title="Docker &amp; CI/CD Stack"
             data-desc="Built custom Docker images pushed to Docker Hub (danish554), multi-container Docker Compose stacks (FastAPI/Node/PHP + MySQL + Redis), and automated GitHub Actions CI/CD build and push pipelines on Ubuntu 26.04." data-tags="Docker &middot; Compose &middot; GitHub Actions &middot; Redis &middot; MySQL">
-            <span class="ring-face ring-front">
-              <span class="ring-screen">
-                <img src="./assets/projects/devopsstack.jpg" alt="" width="640" height="860" loading="lazy">
-                <span class="ring-top"><span>/08/</span><i aria-hidden="true"></i></span>
-                <span class="ring-meta"><em>Containers &amp; Automation</em><b>Docker &amp; CI/CD Stack</b><span class="ring-tags"><i>Docker</i><i>GitHub Actions</i><i>Redis</i></span></span>
-              </span>
+            <span class="proj-media">
+              <img src="./assets/projects/devopsstack.jpg" alt="" width="640" height="860" loading="lazy">
+              <span class="proj-num">/08/</span>
             </span>
-            <span class="ring-face ring-back" aria-hidden="true">
-              <span class="ring-screen">
-                <span class="monogram">DR</span>
-                <span class="ring-stripes">////</span>
-              </span>
+            <span class="proj-body">
+              <em class="proj-kind">Containers &amp; Automation</em>
+              <b class="proj-title">Docker &amp; CI/CD Stack</b>
+              <span class="proj-tags"><i>Docker</i><i>GitHub Actions</i><i>Redis</i></span>
             </span>
           </button>
         </div>

@@ -68,66 +68,16 @@ if (!reduceMotion) {
   });
 }
 
-// project showcase: duplicate cards for seamless kinetic glide + drag & arrow controls
-const projStage = document.querySelector('.proj-stage');
-const projTrack = document.querySelector('.proj-track');
-if (projTrack && !reduceMotion) {
-  const originals = [...projTrack.children];
-  originals.forEach(card => {
-    const clone = card.cloneNode(true);
-    clone.setAttribute('aria-hidden', 'true');
-    clone.tabIndex = -1;
-    projTrack.appendChild(clone);
-  });
-}
-
-if (projStage) {
-  let isDown = false;
-  let startX = 0;
-  let scrollLeft = 0;
-  let moved = false;
-
-  projStage.addEventListener('pointerdown', e => {
-    isDown = true;
-    moved = false;
-    startX = e.pageX - projStage.offsetLeft;
-    scrollLeft = projStage.scrollLeft;
-    projStage.classList.add('dragging');
-  });
-  window.addEventListener('pointerup', () => {
-    isDown = false;
-    projStage.classList.remove('dragging');
-  });
-  projStage.addEventListener('pointermove', e => {
-    if (!isDown) return;
-    const x = e.pageX - projStage.offsetLeft;
-    if (Math.abs(x - startX) > 6) moved = true;
-    projStage.scrollLeft = scrollLeft - (x - startX) * 1.3;
-  });
-  projStage.addEventListener('click', e => {
-    if (moved) {
-      e.preventDefault();
-      e.stopPropagation();
-    }
-  }, true);
-
-  document.querySelector('.proj-prev')?.addEventListener('click', () => {
-    projStage.scrollBy({ left: -350, behavior: 'smooth' });
-  });
-  document.querySelector('.proj-next')?.addEventListener('click', () => {
-    projStage.scrollBy({ left: 350, behavior: 'smooth' });
-  });
-}
-
-// project details: clicking a card (or any [data-open] trigger) opens the dialog
+// project details: clicking a ring card (or any [data-open] trigger) opens the dialog
+const ring = document.querySelector('.ring');
 const projectDialog = document.querySelector('.project-dialog');
 const openProject = card => {
-  if (!card) return;
+  if (!card || !projectDialog) return;
   projectDialog.querySelector('.pd-img').src = card.querySelector('img').src;
   projectDialog.querySelector('.pd-kind').textContent = card.dataset.kind;
   projectDialog.querySelector('.pd-title').textContent = card.dataset.title;
   projectDialog.querySelector('.pd-desc').textContent = card.dataset.desc;
-  projectDialog.querySelector('.pd-index').textContent = card.querySelector('.proj-num').textContent;
+  projectDialog.querySelector('.pd-index').textContent = card.querySelector('.ring-top span').textContent;
   projectDialog.querySelector('.pd-tags').replaceChildren(...card.dataset.tags.split(' · ').map(tag => {
     const li = document.createElement('li');
     li.textContent = tag;
@@ -136,18 +86,18 @@ const openProject = card => {
   const link = projectDialog.querySelector('.pd-link');
   link.hidden = !card.dataset.url;
   if (card.dataset.url) link.href = card.dataset.url;
-  projStage?.classList.add('paused');
+  ring?.classList.add('paused');
   projectDialog.showModal();
 };
 document.addEventListener('click', event => {
-  const card = event.target.closest('.proj-card');
+  const card = event.target.closest('.ring-card');
   const trigger = event.target.closest('[data-open]');
   if (card) openProject(card);
-  else if (trigger) openProject(document.querySelector(`.proj-card[data-key="${trigger.dataset.open}"]`));
+  else if (trigger) openProject(document.querySelector(`.ring-card[data-key="${trigger.dataset.open}"]`));
 });
 projectDialog.querySelector('.pd-close').addEventListener('click', () => projectDialog.close());
 projectDialog.addEventListener('click', event => { if (event.target === projectDialog) projectDialog.close(); });
-projectDialog.addEventListener('close', () => projStage?.classList.remove('paused'));
+projectDialog.addEventListener('close', () => ring?.classList.remove('paused'));
 
 // contact form: send without leaving the page
 const form = document.querySelector('.contact-form');

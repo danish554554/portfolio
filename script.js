@@ -72,7 +72,7 @@ if (!reduceMotion) {
 const ring = document.querySelector('.ring');
 const projectDialog = document.querySelector('.project-dialog');
 const openProject = card => {
-  if (!card || !projectDialog) return;
+  if (!card) return;
   projectDialog.querySelector('.pd-img').src = card.querySelector('img').src;
   projectDialog.querySelector('.pd-kind').textContent = card.dataset.kind;
   projectDialog.querySelector('.pd-title').textContent = card.dataset.title;
